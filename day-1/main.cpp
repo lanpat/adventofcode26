@@ -25,6 +25,14 @@ int main(int argc, char** argv) {
 		std::cout << "Could not open file!\n";
 	}
 
+	if (inputFile.bad()) {
+		cout << "Some error occured while reading\n";
+	} else if (inputFile.eof()) {
+		cout << "Read file until the end\n";
+	} else if (inputFile.fail()) {
+		cout << "File reading failed\n";
+	}
+
 	int first = -1;
 	string first_value = "";
 	int second = -1;
@@ -60,14 +68,6 @@ int main(int argc, char** argv) {
 	cout << "Third: " << third_value << "\n";
 
 	cout << "Result: " << std::stoi (first_value) * std::stoi(second_value) * std::stoi(third_value) << "\n";
-
-	if (inputFile.bad()) {
-		cout << "Some error occured while reading\n";
-	} else if (inputFile.eof()) {
-		cout << "Read file until the end\n";
-	} else if (inputFile.fail()) {
-		cout << "File reading failed\n";
-	}
 
 	return 0;
 }
